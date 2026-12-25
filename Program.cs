@@ -1,5 +1,6 @@
 using ClincsystemApi;
 using ClincsystemApi.Contexts;
+using ClincsystemApi.Exceptions;
 using ClincsystemApi.Profiles;
 using ClincsystemApi.Repositories.Classes;
 using ClincsystemApi.Repositories.Interface;
@@ -30,17 +31,23 @@ builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepositor
 builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 builder.Services.AddScoped<IClinicService, ClinicService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
+builder.Services.AddScoped<IPatientService, PatientService>();
 
 builder.Services.AddAutoMapper(config =>
 {
     config.AddProfile(new MappingProfiles());
 });
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>()
+    .AddProblemDetails();
+
 var app = builder.Build();
 
 await app.MigrateAndSeedAsync();
 
 // Configure the HTTP request pipeline.
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

@@ -1,0 +1,44 @@
+[
+  {
+    "fullName": "Nour El-Din Khaled",
+    "phone": "01012345678",
+    "email": "nour.khaled@example.com",
+    "dateOfBirth": "1992-05-14",
+    "gender": "Male"
+  },
+  {
+    "fullName": "Salma Mostafa Ibrahim",
+    "phone": "01123456789",
+    "email": "salma.mostafa@example.com",
+    "dateOfBirth": "1998-11-22",
+    "gender": "Female"
+  },
+  {
+    "fullName": "Omar Sherif Hassan",
+    "phone": "01234567890",
+    "email": "omar.sherif@example.com",
+    "dateOfBirth": "1985-03-08",
+    "gender": "Male"
+  },
+  {
+    "fullName": "Mona Abdelrahman Ali",
+    "phone": "01545678901",
+    "email": "mona.abdelrahman@example.com",
+    "dateOfBirth": "1990-07-30",
+    "gender": "Female"
+  },
+  {
+    "fullName": "Youssef Tarek Mahmoud",
+    "phone": "01098765432",
+    "email": "youssef.tarek@example.com",
+    "dateOfBirth": "2001-01-19",
+    "gender": "Male"
+  },
+  {
+    "fullName": "Heba Adel Mohamed",
+    "phone": "01187654321",
+    "email": null,
+    "dateOfBirth": "1995-09-03",
+    "gender": "Female"
+  }
+]

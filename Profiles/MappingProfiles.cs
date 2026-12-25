@@ -1,6 +1,7 @@
 using AutoMapper;
 using ClincsystemApi.DTOs.Clinics;
 using ClincsystemApi.DTOs.Doctors;
+using ClincsystemApi.DTOs.Patients;
 using ClincsystemApi.Entities;
 
 namespace ClincsystemApi.Profiles
@@ -11,6 +12,7 @@ namespace ClincsystemApi.Profiles
         {
             MapClinic();
             MapDoctor();
+            MapPatient();
         }
 
         private void MapClinic()
@@ -27,6 +29,13 @@ namespace ClincsystemApi.Profiles
                 .ForMember(dest => dest.ClinicName, opt => opt.MapFrom(src => src.Clinic != null ? src.Clinic.Name : string.Empty));
             CreateMap<CreateDoctorDto, Doctor>();
             CreateMap<UpdateDoctorDto, Doctor>();
+        }
+
+        private void MapPatient()
+        {
+            CreateMap<Patient, PatientDto>();
+            CreateMap<CreatePatientDto, Patient>();
+            CreateMap<UpdatePatientDto, Patient>();
         }
     }
 }

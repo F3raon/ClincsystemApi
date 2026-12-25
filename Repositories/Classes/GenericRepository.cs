@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using ClincsystemApi.Contexts;
 using ClincsystemApi.Entities;
 using ClincsystemApi.Repositories.Interface;
@@ -24,6 +25,11 @@ namespace ClincsystemApi.Repositories.Classes
         public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
         {
             return await _set.FindAsync([id], ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _set.AnyAsync(predicate, ct);
         }
 
         public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
